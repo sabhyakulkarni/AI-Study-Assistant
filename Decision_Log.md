@@ -29,3 +29,15 @@
   - `json.dump(data, f)` → Writes a Python dict/list into a `.json` file.
   - `json.loads(str)` → Parses a raw JSON string into a Python dict/list.
   - `json.dumps(data)` → Converts a Python dict/list into a JSON-formatted string.
+
+  ### Day 6: HTTP Requests, Responses and API Keys
+  - **Walk me through what happens under the hood from the moment a user hits 'Send' in our AI assistant to when the answer appears on their screen.?**
+  - When a user sends hit with their prompt a http post request is sent to the AI provider's endpoint.
+  - The request includes headers specifically `Authorization: API_KEY`(for authentication) and `Content-type: application/json(for text) (or multipart/formdata for images/pdfs)`
+  - The header also has a json payload with containing model name, parameters and chat history.
+  - The AI Server validates the key runs it on the GPU interface and returns a HTTP response over the same connection.
+  - If it succeds we get a repsonse with :
+  - `status_code = 200` with generated text
+  - `status_code = 401` Invalid credentials
+  - `status_code = 429` Rate/Token Limit hit
+  - `status_code = 501/503` Internal Server Error ( which we handle using retries/fallback messages)
