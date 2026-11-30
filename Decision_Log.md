@@ -41,3 +41,13 @@
   - `status_code = 401` Invalid credentials
   - `status_code = 429` Rate/Token Limit hit
   - `status_code = 501/503` Internal Server Error ( which we handle using retries/fallback messages)
+
+### Day 7 : LLM Tokens and Context Window
+
+- LLM doesnt read words/characters it splits text into `TOKENS`
+- 1 token could = 4 characters
+- Context Window is the model's working memory - the maximum number of tokens a model can read and generate in a single request
+- **Why Do Long Chats Need Limits?**
+- LLMs are stateless between API calls, meaning they don't inherently remember previous interactions. they send relevant `chat_history` along with the new request and as conversationy keeps increasing it could exceed the models context window and crash
+- More tokens meaning more API costs. Since input tokens are billed, repeatedly sending a large conversation could lead to a significant increase in the expenses.
+- Large inputs require more computation and processing time. For example, processing a conversation containing 100K tokens generally takes longer than processing one containing 2K tokens.

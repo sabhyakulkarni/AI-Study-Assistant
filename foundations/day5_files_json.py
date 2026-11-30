@@ -40,3 +40,4 @@ raw_response = '{"model": "gemini-2.5-flash", "reply": "JSON strings need parsin
 # op = dict(raw_response)
 op =  json.loads(raw_response)
 print(op["reply"])
+
