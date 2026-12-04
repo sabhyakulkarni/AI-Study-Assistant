@@ -43,7 +43,6 @@
   - `status_code = 501/503` Internal Server Error ( which we handle using retries/fallback messages)
 
 ### Day 7 : LLM Tokens and Context Window
-
 - LLM doesnt read words/characters it splits text into `TOKENS`
 - 1 token could = 4 characters
 - Context Window is the model's working memory - the maximum number of tokens a model can read and generate in a single request
@@ -51,3 +50,9 @@
 - LLMs are stateless between API calls, meaning they don't inherently remember previous interactions. they send relevant `chat_history` along with the new request and as conversationy keeps increasing it could exceed the models context window and crash
 - More tokens meaning more API costs. Since input tokens are billed, repeatedly sending a large conversation could lead to a significant increase in the expenses.
 - Large inputs require more computation and processing time. For example, processing a conversation containing 100K tokens generally takes longer than processing one containing 2K tokens.
+
+### Day 8: Embeddings & Grounded Prompts (Similarity vs. Factual Accuracy)
+- **What Embeddings Are:** Numerical representations (vectors) of text where pieces of text with similar topics or contexts sit closer together mathematically.
+- **Why High Similarity ≠ Factual Accuracy:** Cosine similarity only measures topical closeness, not truth. For example, *"Java requires explicit variable type declarations"* and *"Python does not require explicit variable type declarations"* share almost identical wording and topic—so an embedding search can rank the wrong language higher (`0.91` vs `0.89`).
+- **How We Solve It in RAG:** Instead of trusting only the #1 embedding match, we retrieve the **`top_k` chunks** above a similarity threshold (e.g., `>= 0.75`) and pass their text into a **strictly grounded prompt**. The **LLM** then reads all retrieved chunks, verifies which one actually answers the user's question, cites the exact page number, or replies `"I cannot find this"` if none apply.
+
