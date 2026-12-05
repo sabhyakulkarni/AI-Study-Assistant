@@ -62,8 +62,19 @@
 
 <!-- New-Item .env -ItemType File (used this to create a new .env file next to .gitingnore-->
 
-- **Decision:** Store API keys in a local `.env` file loaded via `python-dotenv` + `os.getenv("GEMINI_API_KEY")` instead of setting global OS environment variables or hardcoding keys in Python.
+- **Decision:** Store API keys in a local `.env` file loaded via `python-dotenv` + `os.getenv("GEMINI_API_KEY")` instead of setting global OS environment variables(system properties on windows) or hardcoding keys in Python.
 - **Why (Trade-offs & Architecture):**
   1. **Project Isolation:** Different projects on the same machine can use separate API keys without colliding in global OS settings.
   2. **Cloud Portability:** The exact same `os.getenv()` code works locally (reading `.env`) and in cloud deployments (reading platform secrets on Streamlit/AWS) with zero code changes.
   3. **Security & Git Hygiene:** `.env` is listed in `.gitignore`, preventing accidental secret leaks on GitHub while allowing a safe `.env.example` template for collaborators.
+
+### Day 10: Complete CLI Chatbot (Stage 1 Milestone ✅)
+
+- **Architecture & UX:** Built an interactive terminal chatbot (`day10_cli_chatbot.py`) using `google-genai` (`gemini-3.5-flash-lite`) and `rich` (`Console` status spinner + `Markdown` rendering) for readable multi-turn conversations.
+- **Memory & Grounding Decisions:**
+  - **Fixed Sliding Window (`chat_history[-6:]`):** Used a hard cap of the last 6 messages instead of `-len(chat_history)` so token cost, latency, and context usage stay bounded across long sessions.
+  - **Dynamic Date Injection:** Passed `f"Today's date is {datetime.date.today()}"` into `system_instruction` so the model doesn't default to its training cutoff date when asked time-sensitive questions.
+- **Reliability & Edge-Case Tests Passed:**
+  1. **Empty / Non-Alphabetic Input:** Inner `while` loop rejects blank spaces and symbols-only inputs (`"???"`) without wasting API calls.
+  2. **Multi-Turn Memory:** Verified the bot retains user context (name, age, interests) across consecutive turns.
+  3. **Network / API Failure Recovery:** Simulated a Wi-Fi drop; `try / except` caught the `getaddrinfo` connection error without breaking the main loop, and `chat_history.pop()` removed the failed user turn so conversation roles stayed cleanly aligned.
