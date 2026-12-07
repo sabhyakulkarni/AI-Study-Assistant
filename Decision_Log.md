@@ -89,3 +89,8 @@
    - **Retrieve:** Fetch the `top-k` most relevant text chunks from the vector index.
    - **Generate:** Generate a cited answer using only those retrieved chunks (or refuse with `"I cannot find this"` if unsupported).
 3. **Evaluation Dataset:** Created `rag/test_questions.json` with 5 ground-truth questions (direct lookups, paraphrased, multi-section, and an unanswerable trap) on the Fitness & Nutrition PDF before building the pipeline.
+
+### Day 12: Page-by-Page PDF Text Extraction
+
+- **Implementation:** Built `extract_pdf_pages()` using `pypdf` (`PdfReader`) with `enumerate(reader.pages, start=1)` to extract text while preserving 1-based page numbers (`{"page": page_num, "text": text}`).
+- **Why:** Storing page metadata right at extraction ensures every downstream text chunk carries its exact source page for verifiable `[Page X]` citations. Skipped blank pages (`if text:`) and cached the output to `rag/extracted_pages.json` for fast iteration during chunking.
