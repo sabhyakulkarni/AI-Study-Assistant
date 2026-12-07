@@ -78,3 +78,14 @@
   1. **Empty / Non-Alphabetic Input:** Inner `while` loop rejects blank spaces and symbols-only inputs (`"???"`) without wasting API calls.
   2. **Multi-Turn Memory:** Verified the bot retains user context (name, age, interests) across consecutive turns.
   3. **Network / API Failure Recovery:** Simulated a Wi-Fi drop; `try / except` caught the `getaddrinfo` connection error without breaking the main loop, and `chat_history.pop()` removed the failed user turn so conversation roles stayed cleanly aligned.
+
+### Day 11: RAG Intro & Ground-Truth Test Set
+
+1. **Indexing Phase (done once offline per PDF):**
+   - **Extract:** Extract PDF text while preserving page number metadata.
+   - **Chunk:** Split long pages into smaller overlapping text pieces/chunks.
+   - **Embed:** Convert each chunk into a numerical vector and store it in a vector index.
+2. **Retrieval & Generation Phase (done online on every question):**
+   - **Retrieve:** Fetch the `top-k` most relevant text chunks from the vector index.
+   - **Generate:** Generate a cited answer using only those retrieved chunks (or refuse with `"I cannot find this"` if unsupported).
+3. **Evaluation Dataset:** Created `rag/test_questions.json` with 5 ground-truth questions (direct lookups, paraphrased, multi-section, and an unanswerable trap) on the Fitness & Nutrition PDF before building the pipeline.
