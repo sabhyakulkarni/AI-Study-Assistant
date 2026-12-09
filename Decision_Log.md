@@ -94,3 +94,12 @@
 
 - **Implementation:** Built `extract_pdf_pages()` using `pypdf` (`PdfReader`) with `enumerate(reader.pages, start=1)` to extract text while preserving 1-based page numbers (`{"page": page_num, "text": text}`).
 - **Why:** Storing page metadata right at extraction ensures every downstream text chunk carries its exact source page for verifiable `[Page X]` citations. Skipped blank pages (`if text:`) and cached the output to `rag/extracted_pages.json` for fast iteration during chunking.
+
+### Day 13: Overlapping Text Chunking (`rag/day13_chunking.py`)
+
+- **What I Built & Why Overlap Matters:** Built a sliding-window chunker (`chunk_size=500`, `overlap=100`, advancing `start += chunk_size - overlap`) and attached page metadata (`chunk_id`, `page`, `text`). Because fixed slicing cuts text mid-word or mid-sentence—which causes the LLM to lose context—repeating the last 100 characters of Chunk 1 at the start of Chunk 2 bridges boundary cuts so complete thoughts stay intact.
+- **4 Main Chunking Strategies & Trade-offs:**
+  1. **Fixed-Size + Overlap (My Baseline):** Strictly cuts every $N$ characters with a sliding overlap. Simple and predictable, though it can split mid-word.
+  2. **Recursive / Structure-Aware:** Splits along natural separators in priority order—paragraphs (`\n\n`), sentences (`. `), then words (` `)—instead of cutting blindly at character $N$.
+  3. **Document-Based:** Splits along structural markers like Markdown headers (`##`), chapter titles, or tables.
+  4. **Semantic Chunking:** Embeds every individual sentence and splits whenever cosine similarity drops (indicating a topic shift). Expensive and slow because it requires calling an embedding API on every sentence just to decide where to slice, making it best suited for unformatted walls of text like podcast or meeting transcripts.
