@@ -23,10 +23,13 @@ def chunk_text(text, chunk_size = 500, overlap=100):
     return chunks
 
 chunks = add_metadata_to_chunks()
+with open ("chunks.json","w") as f:
+    json.dump(chunks,f,indent=4)
+
 # print(len(chunks))
-print(chunks[1])
-print("\n\n\n")
-print(chunks[2])
+# print(chunks[1])
+# print("\n\n\n")
+# print(chunks[2])
 
 # with open("extracted_pdf_contents.json","r") as fp:
 #     pages_data = json.load(fp)

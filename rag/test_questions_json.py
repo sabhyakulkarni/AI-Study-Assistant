@@ -42,5 +42,3 @@ test_data = [
 ]
 with open ("test_questions.json","w") as f:
     json.dump(test_data,f,indent=4)
-with open ("test_questions.json","w") as f:
-    json.dump(test_data,f,indent=4)

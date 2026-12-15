@@ -1,0 +1,557 @@
+[
+    {
+        "chunk_id": "p1_c1",
+        "page": 1,
+        "text": "Introduction to Machine Learning\nLecture Notes for an Undergraduate Course"
+    },
+    {
+        "chunk_id": "p2_c1",
+        "page": 2,
+        "text": "Chapter 1: What Is Machine Learning?\nMachine learning is the study of algorithms that improve their performance on a task\nthrough experience, rather than by following rules written explicitly by a programmer. The\nterm was popularised by Arthur Samuel in 1959, who described it as the field of study that\ngives computers the ability to learn without being explicitly programmed. Samuel\nillustrated the idea with a checkers-playing program that improved by playing thousands of\ngames against itself.\nA"
+    },
+    {
+        "chunk_id": "p2_c2",
+        "page": 2,
+        "text": "idea with a checkers-playing program that improved by playing thousands of\ngames against itself.\nA more precise definition was given by Tom Mitchell in 1997. According to Mitchell, a\ncomputer program is said to learn from experience E with respect to some class of tasks T\nand performance measure P, if its performance at tasks in T, as measured by P, improves\nwith experience E. This definition is useful because it forces the designer to state three\nthings clearly: what the task is, how success i"
+    },
+    {
+        "chunk_id": "p2_c3",
+        "page": 2,
+        "text": "useful because it forces the designer to state three\nthings clearly: what the task is, how success is measured, and what data the program learns\nfrom.\nConsider an email spam filter. The task T is classifying incoming emails as spam or not\nspam. The performance measure P is the fraction of emails classified correctly. The\nexperience E is a collection of emails that humans have already labelled. If the filter\nbecomes more accurate as it sees more labelled emails, it satisfies Mitchell's definition"
+    },
+    {
+        "chunk_id": "p2_c4",
+        "page": 2,
+        "text": "the filter\nbecomes more accurate as it sees more labelled emails, it satisfies Mitchell's definition of\nlearning.\nTraditional programming and machine learning differ in the direction of the work. In\ntraditional programming, a developer writes rules, and the program applies those rules to\ndata in order to produce answers. In machine learning, the developer supplies data together\nwith the desired answers, and the learning algorithm produces the rules, usually in the form\nof a model with numerical"
+    },
+    {
+        "chunk_id": "p2_c5",
+        "page": 2,
+        "text": "swers, and the learning algorithm produces the rules, usually in the form\nof a model with numerical parameters. The learned model is then applied to new data.\nMachine learning is most useful when rules are too complex to write by hand, as in image\nrecognition, when rules change frequently, as in fraud detection, or when a system must be\npersonalised to many individual users, as in recommendation. It is less useful when a\nproblem can be solved by a short, reliable set of rules, or when little dat"
+    },
+    {
+        "chunk_id": "p2_c6",
+        "page": 2,
+        "text": "It is less useful when a\nproblem can be solved by a short, reliable set of rules, or when little data is available.\nMachine learning problems are commonly divided into three families. In supervised\nlearning, every training example comes with a label, and the goal is to learn a mapping\nfrom inputs to outputs. In unsupervised learning, the data has no labels, and the goal is to\ndiscover structure such as groups or low-dimensional patterns. In reinforcement learning,\nan agent interacts with an envi"
+    },
+    {
+        "chunk_id": "p2_c7",
+        "page": 2,
+        "text": "ch as groups or low-dimensional patterns. In reinforcement learning,\nan agent interacts with an environment, receives rewards or penalties, and learns a policy\nthat maximises cumulative reward over time. A fourth category, semi-supervised learning,\nuses a small amount of labelled data together with a large amount of unlabelled data."
+    },
+    {
+        "chunk_id": "p3_c1",
+        "page": 3,
+        "text": "Within supervised learning there are two main problem types. Regression predicts a\ncontinuous numerical value, such as the price of a house or tomorrow's temperature.\nClassification predicts a discrete category, such as whether a tumour is benign or\nmalignant. Many of the same algorithms can be adapted to either type, although the loss\nfunctions and evaluation metrics differ.\nThese notes cover the foundations of supervised and unsupervised learning, including data\npreparation, linear and logisti"
+    },
+    {
+        "chunk_id": "p3_c2",
+        "page": 3,
+        "text": "foundations of supervised and unsupervised learning, including data\npreparation, linear and logistic regression, model evaluation, regularisation, tree-based\nmethods, clustering, dimensionality reduction and an introduction to neural networks. Each\nchapter ends with the key ideas that students should be able to explain in their own words.\nChapter 2: Data, Features and Splits\nData is the raw material of machine learning. A dataset is usually organised as a table in\nwhich each row is an example,"
+    },
+    {
+        "chunk_id": "p3_c3",
+        "page": 3,
+        "text": "ial of machine learning. A dataset is usually organised as a table in\nwhich each row is an example, also called a sample or an instance, and each column is a\nfeature, also called an attribute or a variable. In supervised learning, one additional column,\nthe target or label, holds the value that the model should predict. The number of examples\nis commonly written as m, and the number of features as n.\nThe quality of the features often matters more than the choice of algorithm. Feature\nengineering"
+    },
+    {
+        "chunk_id": "p3_c4",
+        "page": 3,
+        "text": "n.\nThe quality of the features often matters more than the choice of algorithm. Feature\nengineering is the process of creating informative inputs from raw data. For example, a date\nof birth can be turned into an age, a timestamp can be turned into a day of the week and an\nhour of the day, and two columns such as height and weight can be combined into a body\nmass index. Good features make patterns easier for a model to find.\nFeatures come in several types. Numerical features, such as temperature"
+    },
+    {
+        "chunk_id": "p3_c5",
+        "page": 3,
+        "text": "easier for a model to find.\nFeatures come in several types. Numerical features, such as temperature, are measured on a\nnumeric scale. Categorical features, such as country or colour, take values from a fixed set\nof categories. Ordinal features, such as a rating from one to five stars, are categories with a\nnatural order. Most algorithms require numeric input, so categorical features must be\nencoded. One-hot encoding replaces a categorical feature with several binary columns, one\nfor each catego"
+    },
+    {
+        "chunk_id": "p3_c6",
+        "page": 3,
+        "text": "ed. One-hot encoding replaces a categorical feature with several binary columns, one\nfor each category, where exactly one column is set to 1 for each example. If a colour\nfeature has three values, red, green and blue, then a red example is encoded as 1, 0, 0.\nReal datasets almost always contain missing values. Common strategies include deleting\nrows or columns with too many missing entries, filling in missing numerical values with\nthe mean or median of the column, filling in categorical values w"
+    },
+    {
+        "chunk_id": "p3_c7",
+        "page": 3,
+        "text": "g in missing numerical values with\nthe mean or median of the column, filling in categorical values with the most frequent\ncategory, or adding an extra indicator column that records whether the value was missing.\nThe median is often preferred to the mean when the data contains outliers, because it is less\naffected by extreme values."
+    },
+    {
+        "chunk_id": "p4_c1",
+        "page": 4,
+        "text": "Feature scaling puts numerical features on comparable ranges. This is important for\nalgorithms that depend on distances or that use gradient descent, because a feature\nmeasured in thousands can otherwise dominate a feature measured in fractions. Min-max\nnormalisation rescales each feature to the range from 0 to 1 using the formula x' = (x - min)\n/ (max - min). Standardisation, also called z-score scaling, subtracts the mean and divides\nby the standard deviation, so that the resulting feature has"
+    },
+    {
+        "chunk_id": "p4_c2",
+        "page": 4,
+        "text": "scaling, subtracts the mean and divides\nby the standard deviation, so that the resulting feature has a mean of 0 and a standard\ndeviation of 1. Tree-based methods are largely insensitive to scaling.\nA model must be judged on data it has not seen during training, because the goal is to\nperform well on new examples. For this reason, the available data is divided into subsets.\nThe training set is used to fit the model parameters. The validation set is used to compare\nmodels and tune hyperparameters"
+    },
+    {
+        "chunk_id": "p4_c3",
+        "page": 4,
+        "text": "d to fit the model parameters. The validation set is used to compare\nmodels and tune hyperparameters, which are settings chosen before training, such as the\nlearning rate or the depth of a tree. The test set is held back until the very end and is used\nonce to estimate how the final model will perform in practice. A common split is 70 percent\nfor training, 15 percent for validation and 15 percent for testing. When datasets are very\nlarge, such as millions of examples, smaller fractions can be use"
+    },
+    {
+        "chunk_id": "p4_c4",
+        "page": 4,
+        "text": "or testing. When datasets are very\nlarge, such as millions of examples, smaller fractions can be used for validation and testing.\nData leakage occurs when information from outside the training set accidentally influences\nthe model, producing results that look better than they should. A typical example is\ncomputing the mean and standard deviation for standardisation on the whole dataset before\nsplitting. The correct procedure is to compute these statistics on the training set only and\nthen apply"
+    },
+    {
+        "chunk_id": "p4_c5",
+        "page": 4,
+        "text": "tting. The correct procedure is to compute these statistics on the training set only and\nthen apply them to the validation and test sets. Another example is including a feature that\nis a direct consequence of the label, such as a column recording whether a refund was\nissued in a model that is meant to predict customer complaints.\nWhen the classes in a classification problem are very unbalanced, a random split can\nproduce a test set with too few examples of the rare class. Stratified splitting pr"
+    },
+    {
+        "chunk_id": "p4_c6",
+        "page": 4,
+        "text": "random split can\nproduce a test set with too few examples of the rare class. Stratified splitting preserves the\nproportion of each class in every subset. For time series data, the split must respect the\norder of time, so that the model is trained on the past and tested on the future.\nChapter 3: Linear Regression and Gradient Descent\nLinear regression is the simplest and most widely used regression model. It assumes that\nthe target is approximately a linear combination of the features. For a sing"
+    },
+    {
+        "chunk_id": "p4_c7",
+        "page": 4,
+        "text": "model. It assumes that\nthe target is approximately a linear combination of the features. For a single feature x, the\nhypothesis is h(x) = theta0 + theta1 * x, where theta0 is the intercept, also called the bias,\nand theta1 is the slope, also called the weight. With n features, the hypothesis becomes h(x)\n= theta0 + theta1 * x1 + theta2 * x2 + ... + thetan * xn. The values theta0 to thetan are the\nparameters that the algorithm must learn from data."
+    },
+    {
+        "chunk_id": "p4_c8",
+        "page": 4,
+        "text": "parameters that the algorithm must learn from data."
+    },
+    {
+        "chunk_id": "p5_c1",
+        "page": 5,
+        "text": "To learn the parameters, we need a way to measure how wrong the model is. The most\ncommon choice for regression is the mean squared error, abbreviated MSE. It is the\naverage of the squared differences between the predicted values and the true values: MSE =\n(1/m) * the sum over all examples of (prediction - truth) squared. Squaring makes all errors\npositive and penalises large errors more heavily than small ones. As a small example,\nsuppose the true targets are 3, 5 and 7, and the model predicts"
+    },
+    {
+        "chunk_id": "p5_c2",
+        "page": 5,
+        "text": "han small ones. As a small example,\nsuppose the true targets are 3, 5 and 7, and the model predicts 2, 5 and 9. The errors are -1,\n0 and 2, the squared errors are 1, 0 and 4, their sum is 5, and the MSE is 5 divided by 3,\nwhich is about 1.67.\nThe function that measures the error over the whole training set as a function of the\nparameters is called the cost function or loss function, and it is usually written J(theta).\nTraining is the process of finding the parameters that minimise J(theta). For"
+    },
+    {
+        "chunk_id": "p5_c3",
+        "page": 5,
+        "text": "lly written J(theta).\nTraining is the process of finding the parameters that minimise J(theta). For linear\nregression with squared error, the cost function is convex and bowl-shaped, so it has a\nsingle global minimum and no misleading local minima.\nOne way to find the minimum is the normal equation, a closed-form solution given by theta\n= (X^T X)^(-1) X^T y, where X is the matrix of features and y is the vector of targets. The\nnormal equation requires no learning rate and no iteration, but it be"
+    },
+    {
+        "chunk_id": "p5_c4",
+        "page": 5,
+        "text": "is the vector of targets. The\nnormal equation requires no learning rate and no iteration, but it becomes slow when the\nnumber of features is large, because inverting an n by n matrix takes roughly n cubed\noperations. It also fails when the matrix X^T X is not invertible, which happens when\nfeatures are perfectly correlated.\nThe more general approach is gradient descent, an iterative algorithm that is used to train\nmodels of many kinds, including neural networks. The idea is to start with arbitr"
+    },
+    {
+        "chunk_id": "p5_c5",
+        "page": 5,
+        "text": "t is used to train\nmodels of many kinds, including neural networks. The idea is to start with arbitrary\nparameters and repeatedly move them a small step in the direction that decreases the cost\nmost quickly, which is the direction opposite to the gradient. The update rule for each\nparameter is theta_j := theta_j - alpha * (dJ / d theta_j), where alpha is the learning rate and\ndJ / d theta_j is the partial derivative of the cost with respect to that parameter.\nThe learning rate controls the size"
+    },
+    {
+        "chunk_id": "p5_c6",
+        "page": 5,
+        "text": "partial derivative of the cost with respect to that parameter.\nThe learning rate controls the size of each step. If alpha is too small, convergence is very\nslow. If alpha is too large, the updates may overshoot the minimum and the cost may\noscillate or even diverge. A practical habit is to plot the cost against the number of\niterations. The cost should decrease steadily with every iteration, and if it increases, the\nlearning rate should be reduced.\nA tiny worked example shows the mechanics. Sup"
+    },
+    {
+        "chunk_id": "p5_c7",
+        "page": 5,
+        "text": "if it increases, the\nlearning rate should be reduced.\nA tiny worked example shows the mechanics. Suppose the cost is J(theta) = theta squared,\nso that the gradient is 2 * theta. Start at theta = 4 with a learning rate of 0.1. The gradient is\n8, so the new value is 4 - 0.1 * 8 = 3.2. At the next step the gradient is 6.4, so the new value\nis 3.2 - 0.64 = 2.56. The parameter moves steadily toward the minimum at 0, and the steps\nshrink as the gradient shrinks."
+    },
+    {
+        "chunk_id": "p5_c8",
+        "page": 5,
+        "text": "minimum at 0, and the steps\nshrink as the gradient shrinks."
+    },
+    {
+        "chunk_id": "p6_c1",
+        "page": 6,
+        "text": "There are three common variants of gradient descent. Batch gradient descent computes the\ngradient using all training examples for every update, which is accurate but slow on large\ndatasets. Stochastic gradient descent, or SGD, updates the parameters after each single\nexample, which is fast but noisy. Mini-batch gradient descent updates after a small group of\nexamples, typically 32, 64 or 128, and offers a balance of speed and stability. Mini-batch\ngradient descent is the standard approach in mod"
+    },
+    {
+        "chunk_id": "p6_c2",
+        "page": 6,
+        "text": "offers a balance of speed and stability. Mini-batch\ngradient descent is the standard approach in modern deep learning.\nLinear regression can be extended to model curved relationships by adding polynomial\nfeatures. For example, adding x squared and x cubed as new features allows the model to fit\na curve, while it remains linear in the parameters. However, as the polynomial degree\nincreases, the model becomes more flexible and begins to fit noise in the training data, a\nproblem that is discussed i"
+    },
+    {
+        "chunk_id": "p6_c3",
+        "page": 6,
+        "text": "el becomes more flexible and begins to fit noise in the training data, a\nproblem that is discussed in Chapter 5.\nChapter 4: Classification and Evaluation Metrics\nClassification assigns each example to one of a fixed number of classes. The simplest case\nis binary classification, in which there are two classes, conventionally called the positive\nclass and the negative class. Logistic regression is the standard starting algorithm for binary\nclassification. Despite its name, it is a classification m"
+    },
+    {
+        "chunk_id": "p6_c4",
+        "page": 6,
+        "text": "he standard starting algorithm for binary\nclassification. Despite its name, it is a classification method, not a regression method.\nLogistic regression first computes a linear score z = theta0 + theta1 * x1 + ... + thetan * xn,\nexactly as in linear regression. It then passes the score through the sigmoid function,\ndefined as sigma(z) = 1 / (1 + e^(-z)). The sigmoid maps any real number to a value\nbetween 0 and 1, so the output can be interpreted as the probability that the example\nbelongs to the"
+    },
+    {
+        "chunk_id": "p6_c5",
+        "page": 6,
+        "text": "between 0 and 1, so the output can be interpreted as the probability that the example\nbelongs to the positive class. When z equals 0, the sigmoid equals exactly 0.5. Large\npositive values of z give probabilities close to 1, and large negative values give\nprobabilities close to 0.\nTo turn a probability into a class label, we compare it with a decision threshold. The default\nthreshold is 0.5, so an example is predicted positive if the probability is at least 0.5. The\nthreshold can be moved dependi"
+    },
+    {
+        "chunk_id": "p6_c6",
+        "page": 6,
+        "text": "example is predicted positive if the probability is at least 0.5. The\nthreshold can be moved depending on the costs of different mistakes. In a cancer screening\ntest, for example, one might lower the threshold so that fewer true cases are missed,\naccepting more false alarms.\nThe squared error used for linear regression is not a good loss for logistic regression,\nbecause it produces a non-convex cost function. Instead, logistic regression uses the\ncross-entropy loss, also called the log loss. For"
+    },
+    {
+        "chunk_id": "p6_c7",
+        "page": 6,
+        "text": "st function. Instead, logistic regression uses the\ncross-entropy loss, also called the log loss. For a single example with true label y and\npredicted probability p, the loss is minus y * log(p) minus (1 - y) * log(1 - p). When the true\nlabel is 1, the loss is minus log(p), which is small if p is near 1 and very large if p is near 0.\nThis loss strongly penalises confident wrong predictions. The cost function is convex, and"
+    },
+    {
+        "chunk_id": "p6_c8",
+        "page": 6,
+        "text": "t function is convex, and"
+    },
+    {
+        "chunk_id": "p7_c1",
+        "page": 7,
+        "text": "it can be minimised with gradient descent.\nWhen there are more than two classes, logistic regression is generalised by the softmax\nfunction. Softmax takes a vector of scores, one for each class, and converts them into\nprobabilities that are all positive and add up to 1. The predicted class is the one with the\nhighest probability.\nAccuracy, the fraction of predictions that are correct, is the most intuitive metric, but it can\nbe misleading when classes are unbalanced. If only 1 percent of transac"
+    },
+    {
+        "chunk_id": "p7_c2",
+        "page": 7,
+        "text": "intuitive metric, but it can\nbe misleading when classes are unbalanced. If only 1 percent of transactions are fraudulent,\na model that always predicts not fraud achieves 99 percent accuracy and is completely\nuseless. For this reason, we look at the confusion matrix, a table that counts four types of\noutcome. A true positive, TP, is a positive example correctly predicted as positive. A false\npositive, FP, is a negative example wrongly predicted as positive. A true negative, TN, is a\nnegative exam"
+    },
+    {
+        "chunk_id": "p7_c3",
+        "page": 7,
+        "text": "ve, FP, is a negative example wrongly predicted as positive. A true negative, TN, is a\nnegative example correctly predicted as negative. A false negative, FN, is a positive\nexample wrongly predicted as negative.\nFrom these four counts we define the main metrics. Accuracy is (TP + TN) divided by the\ntotal number of examples. Precision is TP divided by (TP + FP), and it answers the\nquestion: of all the examples predicted positive, how many really are positive? Recall, also\ncalled sensitivity or th"
+    },
+    {
+        "chunk_id": "p7_c4",
+        "page": 7,
+        "text": "the examples predicted positive, how many really are positive? Recall, also\ncalled sensitivity or the true positive rate, is TP divided by (TP + FN), and it answers the\nquestion: of all the truly positive examples, how many did the model find? The F1 score is\nthe harmonic mean of precision and recall, given by F1 = 2 * precision * recall / (precision\n+ recall). The harmonic mean is low unless both precision and recall are high.\nHere is a worked example. Suppose that a classifier is tested on 200"
+    },
+    {
+        "chunk_id": "p7_c5",
+        "page": 7,
+        "text": "precision and recall are high.\nHere is a worked example. Suppose that a classifier is tested on 200 examples and produces\nTP = 40, FP = 10, FN = 20 and TN = 130. The accuracy is (40 + 130) / 200 = 0.85. The\nprecision is 40 / (40 + 10) = 0.80. The recall is 40 / (40 + 20), which is about 0.667. The F1\nscore is 2 * 0.80 * 0.667 / (0.80 + 0.667), which is about 0.727. Note that the accuracy is\nhigh, but the model misses one third of the real positives.\nPrecision and recall usually trade off agains"
+    },
+    {
+        "chunk_id": "p7_c6",
+        "page": 7,
+        "text": "but the model misses one third of the real positives.\nPrecision and recall usually trade off against each other. Lowering the decision threshold\nincreases recall because more examples are called positive, but it decreases precision\nbecause more of those calls are wrong. The precision-recall curve and the ROC curve show\nthis trade-off across all thresholds. The ROC curve plots the true positive rate against the\nfalse positive rate, and the area under the ROC curve, called the AUC, summarises\nper"
+    },
+    {
+        "chunk_id": "p7_c7",
+        "page": 7,
+        "text": "te against the\nfalse positive rate, and the area under the ROC curve, called the AUC, summarises\nperformance in one number. An AUC of 0.5 corresponds to random guessing, and an AUC\nof 1.0 corresponds to perfect separation.\nFor regression problems, common metrics are the mean absolute error, which is the average\nof the absolute differences between predictions and truth, the root mean squared error,\nwhich is the square root of the MSE and is in the same units as the target, and the"
+    },
+    {
+        "chunk_id": "p7_c8",
+        "page": 7,
+        "text": "which is the square root of the MSE and is in the same units as the target, and the"
+    },
+    {
+        "chunk_id": "p8_c1",
+        "page": 8,
+        "text": "coefficient of determination, R squared, which measures the fraction of the variance in the\ntarget that the model explains.\nChapter 5: Overfitting, Bias, Variance and Regularisation\nThe central challenge of machine learning is generalisation: performing well on new data,\nnot merely on the training data. A model that fits the training data extremely well but\nperforms poorly on new data is said to overfit. A model that is too simple to capture the real\npattern, and performs poorly even on the trai"
+    },
+    {
+        "chunk_id": "p8_c2",
+        "page": 8,
+        "text": "verfit. A model that is too simple to capture the real\npattern, and performs poorly even on the training data, is said to underfit. Overfitting is\ntypically diagnosed by a large gap between a low training error and a much higher\nvalidation error.\nThe bias-variance decomposition explains this behaviour. The expected prediction error of\na model on new data can be written as the sum of three terms: bias squared, variance and\nirreducible error. Bias is the error caused by wrong assumptions in the mo"
+    },
+    {
+        "chunk_id": "p8_c3",
+        "page": 8,
+        "text": "ias squared, variance and\nirreducible error. Bias is the error caused by wrong assumptions in the model, such as\ntrying to fit a straight line to a curved relationship. Variance is the error caused by\nsensitivity to the particular training set, so that a different sample of data would produce a\nvery different model. Irreducible error is the noise in the data itself, which no model can\nremove.\nSimple models tend to have high bias and low variance, whereas flexible models tend to\nhave low bias and"
+    },
+    {
+        "chunk_id": "p8_c4",
+        "page": 8,
+        "text": "le models tend to have high bias and low variance, whereas flexible models tend to\nhave low bias and high variance. As model complexity grows, training error keeps falling,\nbut validation error first falls and then rises again. The best model lies near the bottom of\nthe validation error curve. This is known as the bias-variance trade-off.\nThere are several practical remedies for overfitting. The first is to collect more training\ndata, which reduces variance. The second is to use a simpler model,"
+    },
+    {
+        "chunk_id": "p8_c5",
+        "page": 8,
+        "text": "irst is to collect more training\ndata, which reduces variance. The second is to use a simpler model, with fewer features or\nlower polynomial degree. The third is early stopping, which halts training when the\nvalidation error stops improving. The fourth is regularisation, which discourages the model\nfrom using very large parameter values.\nRegularisation adds a penalty term to the cost function. In L2 regularisation, also called\nridge regression, the penalty is lambda times the sum of the squared"
+    },
+    {
+        "chunk_id": "p8_c6",
+        "page": 8,
+        "text": "L2 regularisation, also called\nridge regression, the penalty is lambda times the sum of the squared parameters. The new\ncost is J(theta) plus lambda * (theta1 squared + theta2 squared + ... + thetan squared). The\nintercept theta0 is conventionally not penalised. L2 regularisation shrinks all the weights\ntoward zero but rarely makes them exactly zero. In L1 regularisation, also called lasso, the\npenalty is lambda times the sum of the absolute values of the parameters. L1 regularisation\ntends to d"
+    },
+    {
+        "chunk_id": "p8_c7",
+        "page": 8,
+        "text": "nalty is lambda times the sum of the absolute values of the parameters. L1 regularisation\ntends to drive some weights to exactly zero, so it performs automatic feature selection and\nproduces sparse models. Elastic net combines the L1 and L2 penalties."
+    },
+    {
+        "chunk_id": "p9_c1",
+        "page": 9,
+        "text": "The regularisation strength lambda is a hyperparameter. If lambda is zero, there is no\nregularisation. If lambda is very large, the weights are forced close to zero and the model\nunderfits. The value is chosen by comparing validation performance for several candidate\nvalues, typically on a logarithmic grid such as 0.001, 0.01, 0.1, 1 and 10.\nA single validation split can give a noisy estimate of performance, particularly when data is\nlimited. Cross-validation addresses this problem. In k-fold cr"
+    },
+    {
+        "chunk_id": "p9_c2",
+        "page": 9,
+        "text": "erformance, particularly when data is\nlimited. Cross-validation addresses this problem. In k-fold cross-validation, the training\ndata is divided into k equal folds. The model is trained k times, each time using k minus 1\nfolds for training and the remaining fold for validation, so that every fold serves as the\nvalidation set exactly once. The k validation scores are then averaged. Common choices are\nk = 5 and k = 10. With k = 5, each training run uses 80 percent of the data and validates on\nthe"
+    },
+    {
+        "chunk_id": "p9_c3",
+        "page": 9,
+        "text": "re\nk = 5 and k = 10. With k = 5, each training run uses 80 percent of the data and validates on\nthe other 20 percent. Leave-one-out cross-validation is the extreme case in which k equals\nthe number of examples.\nHyperparameter tuning commonly uses grid search, which tries every combination from a\npredefined grid of values, or random search, which samples combinations at random.\nRandom search is often more efficient when only a few hyperparameters strongly influence\nthe result. Whichever method is"
+    },
+    {
+        "chunk_id": "p9_c4",
+        "page": 9,
+        "text": "en more efficient when only a few hyperparameters strongly influence\nthe result. Whichever method is used, the final test set must remain untouched until the\nvery end, otherwise the test estimate becomes optimistic.\nChapter 6: Decision Trees and Ensemble Methods\nA decision tree is a model that makes predictions by asking a sequence of simple questions\nabout the features. Each internal node tests one feature, for example whether age is greater\nthan 30. Each branch corresponds to an outcome of the"
+    },
+    {
+        "chunk_id": "p9_c5",
+        "page": 9,
+        "text": "ne feature, for example whether age is greater\nthan 30. Each branch corresponds to an outcome of the test, and each leaf holds a\nprediction: a class label for classification trees, or an average value for regression trees.\nTrees are popular because they are easy to interpret, they handle both numerical and\ncategorical features, and they require little data preparation.\nA tree is built greedily from the top down. At each node, the algorithm considers possible\nsplits and chooses the one that makes"
+    },
+    {
+        "chunk_id": "p9_c6",
+        "page": 9,
+        "text": "m the top down. At each node, the algorithm considers possible\nsplits and chooses the one that makes the resulting groups as pure as possible. A group is\npure if most of its examples belong to the same class. Two common measures of impurity\nare entropy and Gini impurity. Entropy is defined as minus the sum over classes of p_i *\nlog2(p_i), where p_i is the proportion of examples in class i. For a node with two equally\ncommon classes, the entropy is exactly 1 bit, its maximum for two classes. For"
+    },
+    {
+        "chunk_id": "p9_c7",
+        "page": 9,
+        "text": "ode with two equally\ncommon classes, the entropy is exactly 1 bit, its maximum for two classes. For a pure node,\nthe entropy is 0.\nGini impurity is defined as 1 minus the sum over classes of p_i squared. For a node with\ntwo equally common classes, the Gini impurity is 1 - (0.25 + 0.25) = 0.5, its maximum for\ntwo classes, and for a pure node it is 0. Gini is slightly cheaper to compute than entropy"
+    },
+    {
+        "chunk_id": "p10_c1",
+        "page": 10,
+        "text": "because it needs no logarithm, and in practice the two measures usually yield similar trees.\nThe quality of a split is measured by the information gain, which is the impurity of the\nparent node minus the weighted average impurity of the child nodes, where each child is\nweighted by the proportion of the parent's examples that it receives. The algorithm picks\nthe split with the highest information gain and then repeats the process recursively on each\nchild.\nLeft unchecked, a tree will keep splitti"
+    },
+    {
+        "chunk_id": "p10_c2",
+        "page": 10,
+        "text": "ain and then repeats the process recursively on each\nchild.\nLeft unchecked, a tree will keep splitting until every leaf is pure, which results in a very\ndeep tree that memorises the training data. Decision trees are therefore prone to overfitting.\nThe tree can be controlled by limiting the maximum depth, requiring a minimum number of\nexamples in each leaf, requiring a minimum information gain for a split, or by pruning the\ntree after it has been grown.\nIndividual trees have high variance, meanin"
+    },
+    {
+        "chunk_id": "p10_c3",
+        "page": 10,
+        "text": "a split, or by pruning the\ntree after it has been grown.\nIndividual trees have high variance, meaning that small changes in the training data can\nproduce a very different tree. Ensemble methods combine many models to produce one that\nis more accurate and more stable than any individual member. The intuition is that errors\nmade by different models tend to cancel when their predictions are averaged or voted on,\nprovided the models make reasonably independent mistakes.\nBagging, short for bootstrap"
+    },
+    {
+        "chunk_id": "p10_c4",
+        "page": 10,
+        "text": "or voted on,\nprovided the models make reasonably independent mistakes.\nBagging, short for bootstrap aggregating, trains many models on different bootstrap\nsamples of the training set. A bootstrap sample is created by drawing m examples at\nrandom with replacement from the original m examples. On average, about 63 percent of\nthe distinct original examples appear in each bootstrap sample, and the remaining 37\npercent are left out. The final prediction is the majority vote for classification or the"
+    },
+    {
+        "chunk_id": "p10_c5",
+        "page": 10,
+        "text": "aining 37\npercent are left out. The final prediction is the majority vote for classification or the\naverage for regression.\nA random forest is a bagging ensemble of decision trees with an additional source of\nrandomness: at each split, only a random subset of the features is considered. A common\ndefault for classification is to use the square root of the total number of features. This\ndecorrelates the trees and reduces the variance of the ensemble. Random forests are strong\ngeneral-purpose model"
+    },
+    {
+        "chunk_id": "p10_c6",
+        "page": 10,
+        "text": "the trees and reduces the variance of the ensemble. Random forests are strong\ngeneral-purpose models that work well with little tuning, and they provide estimates of\nfeature importance.\nBoosting takes a different approach. Instead of training models independently, it trains\nthem sequentially, with each new model focusing on the mistakes of its predecessors. In\ngradient boosting, each new tree is fitted to the residual errors of the current ensemble, and\nits output is added with a small weight c"
+    },
+    {
+        "chunk_id": "p10_c7",
+        "page": 10,
+        "text": "fitted to the residual errors of the current ensemble, and\nits output is added with a small weight called the learning rate. Gradient boosting libraries\nsuch as XGBoost, LightGBM and CatBoost are often the best-performing methods on\ntabular data. Bagging mainly reduces variance, while boosting mainly reduces bias,\nalthough it can overfit if too many rounds are used."
+    },
+    {
+        "chunk_id": "p11_c1",
+        "page": 11,
+        "text": "Chapter 7: Other Supervised Methods\nThe k-nearest neighbours algorithm, or k-NN, is among the simplest machine learning\nmethods. It has no training phase in the usual sense. To classify a new example, it finds the\nk training examples that are closest to it according to a distance measure and takes a\nmajority vote of their labels. For regression, it averages their target values. The most\ncommon distance is the Euclidean distance, which is the square root of the sum of squared\ndifferences across f"
+    },
+    {
+        "chunk_id": "p11_c2",
+        "page": 11,
+        "text": "tance is the Euclidean distance, which is the square root of the sum of squared\ndifferences across features.\nThe value of k is a hyperparameter. A very small k, such as 1, makes the model sensitive to\nnoise and prone to overfitting, while a very large k makes the model too smooth and prone\nto underfitting. Odd values of k are often used in binary classification to avoid ties.\nBecause k-NN relies on distances, feature scaling is essential. The method becomes slow\non large datasets, since every pr"
+    },
+    {
+        "chunk_id": "p11_c3",
+        "page": 11,
+        "text": "n distances, feature scaling is essential. The method becomes slow\non large datasets, since every prediction requires a comparison with all stored examples,\nand it suffers from the curse of dimensionality: in very high-dimensional spaces, distances\nbetween points become less meaningful.\nNaive Bayes is a family of probabilistic classifiers based on Bayes' theorem, which states\nthat P(class | features) is proportional to P(features | class) times P(class). The method is\ncalled naive because it ass"
+    },
+    {
+        "chunk_id": "p11_c4",
+        "page": 11,
+        "text": "es) is proportional to P(features | class) times P(class). The method is\ncalled naive because it assumes that the features are conditionally independent given the\nclass. This assumption is rarely true, yet the classifier often performs surprisingly well,\nparticularly for text classification tasks such as spam filtering. Naive Bayes is fast to train,\nworks with small datasets and handles many features easily.\nA support vector machine, or SVM, is a classifier that looks for the decision boundary t"
+    },
+    {
+        "chunk_id": "p11_c5",
+        "page": 11,
+        "text": "res easily.\nA support vector machine, or SVM, is a classifier that looks for the decision boundary that\nseparates the classes with the largest possible margin. The margin is the distance between\nthe boundary and the nearest training examples of each class. Those nearest examples are\ncalled the support vectors, and they alone determine the boundary. Maximising the margin\ntends to give good generalisation.\nReal data is rarely perfectly separable. The soft-margin SVM allows some examples to be\nmisc"
+    },
+    {
+        "chunk_id": "p11_c6",
+        "page": 11,
+        "text": "sation.\nReal data is rarely perfectly separable. The soft-margin SVM allows some examples to be\nmisclassified or to lie inside the margin, and a hyperparameter called C controls the\ntrade-off. A large C penalises misclassification heavily and produces a narrower margin\nthat fits the training data closely, while a small C allows more violations and gives a wider\nmargin and a smoother boundary.\nThe kernel trick allows SVMs to learn nonlinear boundaries. A kernel function computes\nthe similarity be"
+    },
+    {
+        "chunk_id": "p11_c7",
+        "page": 11,
+        "text": "kernel trick allows SVMs to learn nonlinear boundaries. A kernel function computes\nthe similarity between two examples as if they had been mapped into a higher-dimensional\nspace, without actually performing the mapping. Popular kernels include the linear kernel,\nthe polynomial kernel and the radial basis function kernel, often called the RBF or"
+    },
+    {
+        "chunk_id": "p12_c1",
+        "page": 12,
+        "text": "Gaussian kernel. The RBF kernel has an additional hyperparameter, gamma, that controls\nhow far the influence of a single example reaches.\nChoosing among these methods depends on the data. Linear and logistic regression are\nstrong baselines that are fast and interpretable. Tree ensembles are often the best choice for\ntabular data. SVMs work well for medium-sized datasets with many features. Naive Bayes\nis a good baseline for text. Whatever method is chosen, it is good practice to begin with a\nsim"
+    },
+    {
+        "chunk_id": "p12_c2",
+        "page": 12,
+        "text": "ayes\nis a good baseline for text. Whatever method is chosen, it is good practice to begin with a\nsimple baseline model, because a complicated model is only worthwhile if it clearly beats\nthe simple one.\nChapter 8: Unsupervised Learning\nUnsupervised learning works with unlabelled data. Because there is no target to predict, the\ngoal is to find structure in the data itself. The two most common tasks are clustering, which\ngroups similar examples together, and dimensionality reduction, which represe"
+    },
+    {
+        "chunk_id": "p12_c3",
+        "page": 12,
+        "text": "are clustering, which\ngroups similar examples together, and dimensionality reduction, which represents the data\nusing fewer features while keeping as much of the useful information as possible. Other\nunsupervised tasks include anomaly detection and density estimation.\nThe k-means algorithm is the most widely used clustering method. The user chooses the\nnumber of clusters k in advance. The algorithm begins by choosing k initial centroids, often\nat random. It then repeats two steps until nothing"
+    },
+    {
+        "chunk_id": "p12_c4",
+        "page": 12,
+        "text": "hm begins by choosing k initial centroids, often\nat random. It then repeats two steps until nothing changes. In the assignment step, each\nexample is assigned to the cluster with the nearest centroid. In the update step, each\ncentroid is moved to the mean of the examples assigned to it. The algorithm minimises the\nsum of squared distances between each example and its centroid, a quantity called the\ninertia.\nK-means always converges, but it may converge to a local minimum that depends on the\niniti"
+    },
+    {
+        "chunk_id": "p12_c5",
+        "page": 12,
+        "text": "inertia.\nK-means always converges, but it may converge to a local minimum that depends on the\ninitial centroids. The standard remedy is to run the algorithm several times with different\nrandom initialisations and keep the solution with the lowest inertia. The k-means++\ninitialisation spreads out the initial centroids and typically gives better results. K-means\nassumes that clusters are roughly spherical and of similar size, and it is sensitive to outliers\nand to the scale of the features.\nChoos"
+    },
+    {
+        "chunk_id": "p12_c6",
+        "page": 12,
+        "text": "herical and of similar size, and it is sensitive to outliers\nand to the scale of the features.\nChoosing the number of clusters is a recurring difficulty. The elbow method plots the\ninertia against k and looks for the point at which the improvement slows sharply, forming\nan elbow in the curve. The silhouette score measures, for each example, how similar it is to\nits own cluster compared with the nearest other cluster. It ranges from minus 1 to 1, with\nhigher values indicating better-defined clust"
+    },
+    {
+        "chunk_id": "p12_c7",
+        "page": 12,
+        "text": "arest other cluster. It ranges from minus 1 to 1, with\nhigher values indicating better-defined clusters.\nHierarchical clustering builds a tree of clusters, called a dendrogram. In the agglomerative\nversion, each example starts as its own cluster, and the two closest clusters are merged"
+    },
+    {
+        "chunk_id": "p13_c1",
+        "page": 13,
+        "text": "repeatedly until only one remains. Cutting the dendrogram at a chosen height gives a\nparticular number of clusters. Density-based methods such as DBSCAN find clusters as\ndense regions separated by sparse regions, can discover clusters of arbitrary shape and label\nisolated points as noise.\nPrincipal component analysis, or PCA, is the most common method for dimensionality\nreduction. PCA finds a new set of orthogonal axes, called principal components, that are\nordered by the amount of variance in t"
+    },
+    {
+        "chunk_id": "p13_c2",
+        "page": 13,
+        "text": "set of orthogonal axes, called principal components, that are\nordered by the amount of variance in the data they capture. The first principal component is\nthe direction along which the data varies the most, the second is the direction of greatest\nremaining variance that is perpendicular to the first, and so on. The principal components\nare the eigenvectors of the covariance matrix of the data, and the corresponding\neigenvalues give the variance along each one.\nTo reduce the data to d dimensions,"
+    },
+    {
+        "chunk_id": "p13_c3",
+        "page": 13,
+        "text": "the corresponding\neigenvalues give the variance along each one.\nTo reduce the data to d dimensions, we project it onto the first d principal components. The\nproportion of variance explained by each component is its eigenvalue divided by the sum of\nall eigenvalues. A common practice is to keep enough components to explain 95 percent of\nthe total variance. Because PCA is sensitive to scale, the features should be standardised\nfirst.\nDimensionality reduction has several uses. It can speed up train"
+    },
+    {
+        "chunk_id": "p13_c4",
+        "page": 13,
+        "text": "tures should be standardised\nfirst.\nDimensionality reduction has several uses. It can speed up training, reduce storage, remove\nredundant correlated features, reduce noise and make high-dimensional data possible to\nvisualise in two or three dimensions. Nonlinear techniques such as t-SNE and UMAP are\npopular for visualisation, though they are less suited to producing inputs for other models.\nEvaluating unsupervised methods is harder than evaluating supervised ones, because there\nis no ground trut"
+    },
+    {
+        "chunk_id": "p13_c5",
+        "page": 13,
+        "text": "ting unsupervised methods is harder than evaluating supervised ones, because there\nis no ground truth. Internal measures such as the silhouette score assess the cluster structure\nitself, while external measures compare clusters with known labels when these are\navailable for validation. Often the most important test is whether the discovered structure is\nuseful for the application at hand.\nChapter 9: Neural Networks and Deep Learning\nArtificial neural networks are models loosely inspired by the b"
+    },
+    {
+        "chunk_id": "p13_c6",
+        "page": 13,
+        "text": "9: Neural Networks and Deep Learning\nArtificial neural networks are models loosely inspired by the brain. The building block is\nthe artificial neuron, which computes a weighted sum of its inputs, adds a bias and passes\nthe result through a nonlinear activation function. The first such model to learn from data\nwas the perceptron, introduced by Frank Rosenblatt in 1958. A single perceptron can only\nlearn linearly separable patterns, a limitation that was highlighted by Minsky and Papert in\n1969 an"
+    },
+    {
+        "chunk_id": "p13_c7",
+        "page": 13,
+        "text": "learn linearly separable patterns, a limitation that was highlighted by Minsky and Papert in\n1969 and contributed to a decline in interest in neural networks.\nA neural network arranges neurons into layers. The input layer receives the features, one or\nmore hidden layers transform them, and the output layer produces the prediction. When"
+    },
+    {
+        "chunk_id": "p14_c1",
+        "page": 14,
+        "text": "every neuron in one layer is connected to every neuron in the next, the layer is called fully\nconnected or dense. A network with many hidden layers is called a deep neural network,\nand the study of such networks is called deep learning.\nActivation functions introduce nonlinearity. Without them, a stack of layers would collapse\ninto a single linear transformation, however deep it was. The sigmoid function squashes\nvalues into the range from 0 to 1, and the hyperbolic tangent, tanh, squashes them"
+    },
+    {
+        "chunk_id": "p14_c2",
+        "page": 14,
+        "text": "unction squashes\nvalues into the range from 0 to 1, and the hyperbolic tangent, tanh, squashes them into the\nrange from minus 1 to 1. Both saturate for large inputs, which makes gradients very small\nand slows learning in deep networks. The rectified linear unit, ReLU, is defined as f(z) =\nmax(0, z). It is cheap to compute and does not saturate for positive inputs, so it is the\ndefault choice for hidden layers in most modern networks. For the output layer, the\nactivation depends on the task: sigm"
+    },
+    {
+        "chunk_id": "p14_c3",
+        "page": 14,
+        "text": "idden layers in most modern networks. For the output layer, the\nactivation depends on the task: sigmoid for binary classification, softmax for multi-class\nclassification and no activation for regression.\nTraining a neural network means finding weights that minimise a loss function. The\nforward pass computes the prediction layer by layer, and the loss compares it with the true\nlabel. The backpropagation algorithm then computes the gradient of the loss with respect to\nevery weight by applying the"
+    },
+    {
+        "chunk_id": "p14_c4",
+        "page": 14,
+        "text": "ation algorithm then computes the gradient of the loss with respect to\nevery weight by applying the chain rule of calculus backward through the network, from\nthe output layer to the input layer. Backpropagation was popularised by Rumelhart, Hinton\nand Williams in 1986. Once the gradients are known, an optimiser such as gradient descent\nupdates the weights.\nPlain gradient descent has several improved variants. Momentum accumulates a running\naverage of past gradients, which smooths the updates and"
+    },
+    {
+        "chunk_id": "p14_c5",
+        "page": 14,
+        "text": "ed variants. Momentum accumulates a running\naverage of past gradients, which smooths the updates and speeds up progress along\nconsistent directions. Adam, introduced in 2014, combines momentum with an adaptive\nlearning rate for each parameter. Its commonly used default settings are a learning rate of\n0.001, beta1 of 0.9, beta2 of 0.999 and epsilon of 10 to the power of minus 8. Adam is a\nrobust default optimiser for many problems.\nTraining is organised into epochs. One epoch is a complete pass t"
+    },
+    {
+        "chunk_id": "p14_c6",
+        "page": 14,
+        "text": "fault optimiser for many problems.\nTraining is organised into epochs. One epoch is a complete pass through the training set.\nWithin an epoch the data is divided into mini-batches, and the weights are updated once per\nbatch. If a training set has 1,000 examples and the batch size is 100, then each epoch\nconsists of 10 weight updates. The number of epochs is usually chosen by monitoring the\nvalidation loss and stopping when it no longer improves.\nDeep networks are flexible enough to overfit easily"
+    },
+    {
+        "chunk_id": "p14_c7",
+        "page": 14,
+        "text": "on loss and stopping when it no longer improves.\nDeep networks are flexible enough to overfit easily, so regularisation is essential. Besides\nthe L2 penalty, which is called weight decay in this context, a very popular technique is\ndropout. During training, dropout randomly sets the output of each neuron in a layer to zero\nwith a given probability, commonly 0.5 for hidden layers. This prevents neurons from\nrelying too heavily on one another and acts like training an ensemble of many smaller"
+    },
+    {
+        "chunk_id": "p14_c8",
+        "page": 14,
+        "text": "rons from\nrelying too heavily on one another and acts like training an ensemble of many smaller"
+    },
+    {
+        "chunk_id": "p15_c1",
+        "page": 15,
+        "text": "networks. At test time, dropout is switched off. Batch normalisation, which standardises the\ninputs to each layer, also stabilises and speeds up training.\nDifferent network architectures suit different types of data. Convolutional neural networks,\nor CNNs, use small filters that slide across an image and are the standard choice for visual\ndata. Recurrent neural networks process sequences one element at a time, while the\ntransformer architecture, introduced in 2017, uses an attention mechanism to"
+    },
+    {
+        "chunk_id": "p15_c2",
+        "page": 15,
+        "text": "nt at a time, while the\ntransformer architecture, introduced in 2017, uses an attention mechanism to relate all\nelements of a sequence to one another in parallel. Transformers are the foundation of\nmodern large language models.\nDeep learning generally needs large amounts of data and computation, and its models can\nbe difficult to interpret. For small tabular datasets, simpler methods such as gradient\nboosting often match or exceed neural networks. Transfer learning reduces the data\nrequirement b"
+    },
+    {
+        "chunk_id": "p15_c3",
+        "page": 15,
+        "text": "ent\nboosting often match or exceed neural networks. Transfer learning reduces the data\nrequirement by starting from a network that was pretrained on a large dataset and then\nfine-tuning it on a smaller task-specific dataset.\nChapter 10: Practical Workflow and Responsible Use\nA machine learning project is more than choosing an algorithm. A typical workflow begins\nwith defining the problem and the success metric, collecting and cleaning the data,\nexploring it, splitting it into training, validatio"
+    },
+    {
+        "chunk_id": "p15_c4",
+        "page": 15,
+        "text": "uccess metric, collecting and cleaning the data,\nexploring it, splitting it into training, validation and test sets, engineering features and\ntraining a simple baseline. Then more complex models are tried, hyperparameters are tuned\nusing the validation set or cross-validation and the best model is evaluated once on the test\nset. Finally, the model is deployed and monitored. Most of the effort in practice is spent on\ndata, not on models.\nThe choice of metric should reflect the real cost of mistak"
+    },
+    {
+        "chunk_id": "p15_c5",
+        "page": 15,
+        "text": "ractice is spent on\ndata, not on models.\nThe choice of metric should reflect the real cost of mistakes. In medical screening a false\nnegative may be far more costly than a false positive, so recall is emphasised. In a spam\nfilter, a false positive that sends an important email to the junk folder may be worse than\nletting a spam message through, so precision is emphasised. Stakeholders should help to\ndefine these trade-offs before modelling begins.\nAlways start with a baseline. A baseline can be"
+    },
+    {
+        "chunk_id": "p15_c6",
+        "page": 15,
+        "text": "to\ndefine these trade-offs before modelling begins.\nAlways start with a baseline. A baseline can be as simple as predicting the most frequent\nclass or the mean of the target, or as a basic logistic regression. If a sophisticated model\nbarely improves on the baseline, the extra complexity is not justified. Baselines also help to\ncatch bugs, since a model that performs worse than the trivial baseline usually indicates a\nproblem with the data or the code.\nAfter deployment, models degrade as the wor"
+    },
+    {
+        "chunk_id": "p15_c7",
+        "page": 15,
+        "text": "e usually indicates a\nproblem with the data or the code.\nAfter deployment, models degrade as the world changes. Data drift occurs when the\ndistribution of the inputs changes, for example when customer behaviour shifts after a new\nproduct launch. Concept drift occurs when the relationship between inputs and outputs"
+    },
+    {
+        "chunk_id": "p16_c1",
+        "page": 16,
+        "text": "changes. Deployed models should be monitored, and they should be retrained when\nperformance declines.\nMachine learning systems can cause harm if used carelessly. Models learn from historical\ndata, and if that data reflects human bias, the model can reproduce or amplify it. A hiring\nmodel trained on past decisions may learn to disadvantage groups that were previously\nunderrepresented. Practitioners should examine whether performance differs across groups,\nconsider fairness metrics, document the d"
+    },
+    {
+        "chunk_id": "p16_c2",
+        "page": 16,
+        "text": "should examine whether performance differs across groups,\nconsider fairness metrics, document the data and the intended use of the model, and keep a\nhuman in the loop for high-stakes decisions.\nPrivacy is another major concern. Models can memorise parts of their training data, and\npersonal data must be collected and handled lawfully and with consent. Techniques such as\nanonymisation, data minimisation, federated learning and differential privacy can reduce\nthe risks. Interpretability matters to"
+    },
+    {
+        "chunk_id": "p16_c3",
+        "page": 16,
+        "text": "ation, federated learning and differential privacy can reduce\nthe risks. Interpretability matters too: in domains such as lending and healthcare, people\naffected by a decision may be entitled to an explanation of it.\nTo summarise the main lessons of these notes: define the task, the performance measure\nand the data clearly; split the data properly and avoid leakage; start simple; diagnose\nproblems using the gap between training and validation error; use regularisation and\ncross-validation to con"
+    },
+    {
+        "chunk_id": "p16_c4",
+        "page": 16,
+        "text": "using the gap between training and validation error; use regularisation and\ncross-validation to control overfitting; pick metrics that match the real costs; and treat\ndeployment, monitoring and ethics as part of the job. Students who can explain these ideas\nin their own words have a solid foundation for further study.\nGlossary\nBias (statistical): error caused by overly simple assumptions in a model, leading to\nunderfitting.\nCross-validation: a technique for estimating model performance by train"
+    },
+    {
+        "chunk_id": "p16_c5",
+        "page": 16,
+        "text": "el, leading to\nunderfitting.\nCross-validation: a technique for estimating model performance by training and validating\non different subsets of the data in turn.\nEpoch: one complete pass through the entire training dataset.\nF1 score: the harmonic mean of precision and recall.\nGradient descent: an iterative optimisation algorithm that updates parameters in the\ndirection opposite to the gradient of the cost function.\nHyperparameter: a setting chosen before training, such as the learning rate, that"
+    },
+    {
+        "chunk_id": "p16_c6",
+        "page": 16,
+        "text": "he cost function.\nHyperparameter: a setting chosen before training, such as the learning rate, that is not\nlearned from the data.\nOverfitting: when a model fits the training data very closely but performs poorly on new\ndata."
+    },
+    {
+        "chunk_id": "p17_c1",
+        "page": 17,
+        "text": "Precision: the fraction of predicted positives that are truly positive.\nRecall: the fraction of truly positive examples that the model correctly identifies.\nRegularisation: a technique that penalises model complexity in order to reduce overfitting.\nVariance (statistical): error caused by sensitivity to the specific training set, leading to\noverfitting."
+    }
+]
