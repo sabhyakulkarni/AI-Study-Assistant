@@ -16,8 +16,6 @@ def get_embedding(client, text, task_type = "RETRIEVAL_DOCUMENT"):
     result=client.models.embed_content(model="gemini-embedding-001", config=types.EmbedContentConfig(task_type=task_type),contents=text)
     return result.embeddings[0].values
 
-
-
 def cosine_similarity(vec_a,vec_b):
     num=0
     sum_a=0

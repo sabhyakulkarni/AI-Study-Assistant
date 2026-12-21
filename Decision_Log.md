@@ -88,7 +88,7 @@
 2. **Retrieval & Generation Phase (done online on every question):**
    - **Retrieve:** Fetch the `top-k` most relevant text chunks from the vector index.
    - **Generate:** Generate a cited answer using only those retrieved chunks (or refuse with `"I cannot find this"` if unsupported).
-3. **Evaluation Dataset:** Created `rag/test_questions.json` with 5 ground-truth questions (direct lookups, paraphrased, multi-section, and an unanswerable trap) on the Fitness & Nutrition PDF before building the pipeline.
+3. **Evaluation Dataset:** Created `rag/test_questions.json` with 5 ground-truth questions (direct lookups, paraphrased, multi-section, and an unanswerable trap) on the Machine Learning Foundations PDF before building the pipeline.
 
 ### Day 12: Page-by-Page PDF Text Extraction
 
@@ -114,3 +114,9 @@
 - **Retrieval Function & Similarity Guardrail:** Combined `get_embedding()` and `cosine_similarity()` into a reusable `retrieve_top_k(client, question, chunks, k=3)` function returning `(sim_score, chunk)` pairs. Added a pre-generation guardrail checking if `top_chunks[0][0] < 0.65`—immediately refusing out-of-context queries (`"I cannot find this in the given document!"`) before calling the LLM.
 - **Grounded Generation With Page Citations:** Looped through `top_chunks` to assemble `Pdfcontents` formatted with `[Page X]` metadata, and passed `[Pdfcontents, user_input]` into `client.models.generate_content()` (`temperature=0.1` for maximum precision). Configured `system_instruction` to answer strictly from the provided PDF context, cite exact page numbers, and fall back to `"I cannot find this in the given document!"` if unsupported.
 - **10-Question Evaluation Audit (Day 20):** Tested 10 benchmark and adversarial queries (multi-page k-NN scaling synthesis, L1/L2 feature selection, heavy spelling typos, and out-of-scope ML traps like `LSTM` and `Transformer self-attention`), achieving **10/10 accuracy** with **0 retrieval failures** and **0 answer failures**.
+
+### Day 16: Tool Schema (FunctionDeclaration)
+
+- **What I built:** Created `agents/day16_tool_schema.py` with a search tool schema (name, description, and parameters with type="OBJECT", query string property, and required=["query"]) wrapped in `types.FunctionDeclaration and types.Tool`, and passed it via `GenerateContentConfig(tools=...)`.
+
+- **Key insight:** Plain `generate_content` relies only on frozen model weights (early-2025 cutoff) and has no access to local files or live events. Instead of sending raw Python code over HTTP, we pass a JSON schema ("menu") so Gemini can propose a function_call with structured arguments (response.function_calls) when external info is needed, leaving our Python script to execute the real search locally and hand the snippets back for Gemini to summarize.
