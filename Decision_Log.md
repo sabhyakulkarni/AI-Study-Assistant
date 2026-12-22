@@ -120,3 +120,8 @@
 - **What I built:** Created `agents/day16_tool_schema.py` with a search tool schema (name, description, and parameters with type="OBJECT", query string property, and required=["query"]) wrapped in `types.FunctionDeclaration and types.Tool`, and passed it via `GenerateContentConfig(tools=...)`.
 
 - **Key insight:** Plain `generate_content` relies only on frozen model weights (early-2025 cutoff) and has no access to local files or live events. Instead of sending raw Python code over HTTP, we pass a JSON schema ("menu") so Gemini can propose a function_call with structured arguments (response.function_calls) when external info is needed, leaving our Python script to execute the real search locally and hand the snippets back for Gemini to summarize.
+
+### Day 17: Agent Tool-Call Guardrails (validate_tool_call)
+
+- **What I built:** Added validate_tool_call(call, allowed_tools) in agents/day17_validation.py as an `agent-level guardrail` before executing any tool.
+- **Checks included:** Verifying `function_calls` is not empty, checking call.name against an `allowed_tools dictionary` whitelist (to block hallucinated or unauthorized tool names), confirming call.args is a dict containing a string "query", cleaning whitespace with .strip(), and rejecting empty or >300-character queries.

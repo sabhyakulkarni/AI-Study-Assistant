@@ -12,7 +12,8 @@ client = google.genai.Client(api_key = application_key)
 func_dec = types.FunctionDeclaration(
     name="search", 
     description="Search the web for up-to-date facts, recent events, or research.",
-    parameters={"type":"object", "properties":{"query":{"type":"string","description": "The search key words or look up questions"}}, "required":["query"]})
+    parameters={"type":"object", "properties":{"query":{"type":"string","description": "The search key words or look up questions"}}, "required":["query"]}
+    )
 
 search_tool = types.Tool(function_declarations=[func_dec])
 
