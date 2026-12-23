@@ -125,3 +125,8 @@
 
 - **What I built:** Added validate_tool_call(call, allowed_tools) in agents/day17_validation.py as an `agent-level guardrail` before executing any tool.
 - **Checks included:** Verifying `function_calls` is not empty, checking call.name against an `allowed_tools dictionary` whitelist (to block hallucinated or unauthorized tool names), confirming call.args is a dict containing a string "query", cleaning whitespace with .strip(), and rejecting empty or >300-character queries.
+
+### Day 18: Working with Duck Duck Go (DDGs)
+
+- **What I built:** `pip installed DDGS`, its a tool that searches public websites and returns relevant list of dict containing title, href and body related to the query asked by the user. I looped through the list and returned back a dict with updated key names title,url and snippet
+- **Checks Included:** A `try and except block` to handle `network outages` or any other error tht occures without crashing the program. It seamlessly prints the error and exits the program.
