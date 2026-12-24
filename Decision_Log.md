@@ -130,3 +130,8 @@
 
 - **What I built:** `pip installed DDGS`, its a tool that searches public websites and returns relevant list of dict containing title, href and body related to the query asked by the user. I looped through the list and returned back a dict with updated key names title,url and snippet
 - **Checks Included:** A `try and except block` to handle `network outages` or any other error tht occures without crashing the program. It seamlessly prints the error and exits the program.
+
+### Day 19 : End-to-End Agent Loop (while step < max_step)
+
+- **What I built:** Combined FunctionDeclaration, validate_tool_call, and search() inside a while loop (agents/day19_agent_loop.py) maintaining conversation state via `messages = [user_question]`, appending `result.candidates.content and types.Part.from_function_response(...)`, and exiting when not result.function_calls.
+- **What testing revealed:** Without a strict `system_instruction`, Gemini skips calling search on topics it thinks it already knows (giving outdated pre-2025 answers); ddgs can time out on default backends like mojeek; and call.args needs careful handling in validation. I will fix these in Day 20.
